@@ -1,0 +1,22 @@
+{
+  "name": "Sebastian Klaiber — klaiber.app",
+  "short_name": "klaiber.app",
+  "description": "Personal portfolio of Sebastian Klaiber, independent Flutter developer and creator of TasteBuddy.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#FAFBF9",
+  "theme_color": "#FAFBF9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/tastebuddy_icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ class SiteFooter extends StatelessComponent {
               href: 'https://taste-buddy.app',
               target: Target.blank,
               classes: 'footer-link',
-              attributes: {'rel': 'noopener noreferrer'},
+              attributes: {'rel': 'noopener'},
               [.text('taste-buddy.app')],
             ),
             a(

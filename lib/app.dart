@@ -19,11 +19,19 @@ class App extends StatelessComponent {
           Route(
             path: '/',
             title: 'Sebastian Klaiber — Flutter Developer & Creator of TasteBuddy',
+            settings: RouteSettings(
+              priority: 1.0,
+              changeFreq: ChangeFreq.monthly,
+            ),
             builder: (context, state) => const HomePage(),
           ),
           Route(
             path: '/privacy',
             title: 'Privacy Policy — Sebastian Klaiber',
+            settings: RouteSettings(
+              priority: 0.3,
+              changeFreq: ChangeFreq.yearly,
+            ),
             builder: (context, state) => const PrivacyPage(),
           ),
         ]),

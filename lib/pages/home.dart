@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
@@ -6,9 +8,76 @@ import '../constants/theme.dart';
 class HomePage extends StatelessComponent {
   const HomePage({super.key});
 
+  static const _homeTitle = 'Sebastian Klaiber — Flutter Developer & Creator of TasteBuddy';
+  static const _homeDescription =
+      'Personal site of Sebastian Klaiber, independent Flutter developer and creator of TasteBuddy (taste-buddy.app) — collect recipes, plan meals, and build shopping lists.';
+
+  static final String _structuredDataJson = jsonEncode({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': 'https://klaiber.app/#person',
+        'name': 'Sebastian Klaiber',
+        'jobTitle': 'Independent Flutter Developer',
+        'url': 'https://klaiber.app/',
+        'email': 'mailto:sebastian@klaiber.app',
+        'sameAs': [
+          'https://github.com/SebastianKlaiber',
+          'https://taste-buddy.app/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://klaiber.app/#website',
+        'name': 'Sebastian Klaiber — klaiber.app',
+        'url': 'https://klaiber.app/',
+        'inLanguage': 'en',
+        'author': {'@id': 'https://klaiber.app/#person'},
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': 'https://klaiber.app/#tastebuddy',
+        'name': 'TasteBuddy',
+        'url': 'https://taste-buddy.app/',
+        'applicationCategory': 'LifestyleApplication',
+        'operatingSystem': 'iOS, Android, Web',
+        'description':
+            'Recipe organizer, weekly meal planner, and shopping list app for iOS, Android, and web.',
+        'author': {'@id': 'https://klaiber.app/#person'},
+        'creator': {'@id': 'https://klaiber.app/#person'},
+        'image': 'https://klaiber.app/images/og-klaiber-tastebuddy.jpg',
+        'downloadUrl': 'https://apps.apple.com/app/apple-store/id6554007741',
+        'sameAs': [
+          'https://taste-buddy.app/',
+          'https://apps.apple.com/app/apple-store/id6554007741',
+          'https://play.google.com/store/apps/details?id=app.tastebuddy',
+        ],
+        'offers': {
+          '@type': 'Offer',
+          'price': '0',
+          'priceCurrency': 'EUR',
+        },
+      },
+    ],
+  });
+
   @override
   Component build(BuildContext context) {
     return div(classes: 'home-container', [
+      Document.head(
+        children: [
+          const link(id: 'canonical-url', rel: 'canonical', href: 'https://klaiber.app/'),
+          const meta(id: 'og-url', attributes: {'property': 'og:url', 'content': 'https://klaiber.app/'}),
+          const meta(id: 'og-title', attributes: {'property': 'og:title', 'content': _homeTitle}),
+          const meta(id: 'og-description', attributes: {'property': 'og:description', 'content': _homeDescription}),
+          script(
+            id: 'jsonld-schema',
+            attributes: {'type': 'application/ld+json'},
+            content: _structuredDataJson,
+          ),
+        ],
+      ),
       section(classes: 'hero', [
         span(classes: 'hero-eyebrow', [
           .text('Independent Flutter Developer · Germany'),
@@ -32,7 +101,7 @@ class HomePage extends StatelessComponent {
               href: 'https://taste-buddy.app',
               target: Target.blank,
               classes: 'meta-link',
-              attributes: {'rel': 'noopener noreferrer'},
+              attributes: {'rel': 'noopener'},
               [.text('TasteBuddy')],
             ),
           ]),
@@ -52,6 +121,7 @@ class HomePage extends StatelessComponent {
                     width: 68,
                     height: 68,
                     classes: 'app-squircle-img',
+                    attributes: {'decoding': 'async'},
                   ),
                 ]),
                 div(classes: 'app-badge-stack', [
@@ -87,7 +157,7 @@ class HomePage extends StatelessComponent {
                   href: 'https://taste-buddy.app',
                   target: Target.blank,
                   classes: 'btn-primary-pill',
-                  attributes: {'rel': 'noopener noreferrer'},
+                  attributes: {'rel': 'noopener'},
                   [
                     span([.text('Visit taste-buddy.app')]),
                     span(classes: 'cta-arrow', attributes: {'aria-hidden': 'true'}, [.text('↗')]),
@@ -116,9 +186,10 @@ class HomePage extends StatelessComponent {
                 img(
                   src: '/images/tastebuddy_preview.webp',
                   alt: 'TasteBuddy recipes screen on iOS',
-                  width: 390,
-                  height: 844,
+                  width: 660,
+                  height: 1434,
                   classes: 'device-screenshot',
+                  attributes: {'decoding': 'async', 'fetchpriority': 'high'},
                 ),
               ]),
             ]),
@@ -159,6 +230,7 @@ class HomePage extends StatelessComponent {
             meta: 'taste-buddy.app',
             href: 'https://taste-buddy.app',
             external: true,
+            keepReferrer: true,
           ),
           _linkRow(
             label: 'GitHub',
@@ -229,12 +301,13 @@ class HomePage extends StatelessComponent {
     required String meta,
     required String href,
     required bool external,
+    bool keepReferrer = false,
   }) {
     return a(
       href: href,
       target: external ? Target.blank : null,
       classes: 'link-row',
-      attributes: external ? {'rel': 'noopener noreferrer'} : null,
+      attributes: external ? {'rel': keepReferrer ? 'noopener' : 'noopener noreferrer'} : null,
       [
         span(classes: 'link-row-label', [.text(label)]),
         span(classes: 'link-row-right', [

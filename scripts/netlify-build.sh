@@ -52,10 +52,18 @@ export PATH="${HOME}/.pub-cache/bin:${PATH}"
 dart --version
 dart pub get
 dart pub global activate jaspr_cli "${JASPR_CLI_VERSION}"
-jaspr build
+jaspr build --sitemap-domain=https://klaiber.app
 
 test -f build/jaspr/index.html
 test -f build/jaspr/privacy/index.html || test -f build/jaspr/privacy.html
+test -f build/jaspr/sitemap.xml
+test -f build/jaspr/robots.txt
+test -f build/jaspr/llms.txt
+test -f build/jaspr/site.webmanifest
 test -f build/jaspr/images/tastebuddy_icon.png
 test -f build/jaspr/images/tastebuddy_preview.webp
+test -f build/jaspr/images/og-klaiber-tastebuddy.jpg
+grep -q 'property="og:title"' build/jaspr/index.html
+grep -q 'application/ld+json' build/jaspr/index.html
+! grep -q 'main.client.dart.js' build/jaspr/index.html
 echo "Jaspr build succeeded: build/jaspr ready."

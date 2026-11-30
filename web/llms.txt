@@ -1,0 +1,21 @@
+# Sebastian Klaiber — klaiber.app
+
+> Personal website of Sebastian Klaiber, an independent Flutter and Dart developer based in Germany, and creator of TasteBuddy.
+
+## Overview
+
+- Website: https://klaiber.app/
+- Developer: Sebastian Klaiber (Independent Flutter Developer, Starnberg, Germany)
+- Tech focus: Flutter, Dart, Jaspr, cross-platform apps for iOS, Android, and the web
+- GitHub: https://github.com/SebastianKlaiber
+- Contact: sebastian@klaiber.app
+- Privacy Policy: https://klaiber.app/privacy/
+
+## Flagship App: TasteBuddy
+
+TasteBuddy is a recipe organizer, weekly meal planner, and shopping list app for iOS, Android, and the web. It helps users collect recipes from TikTok, Instagram, food blogs, screenshots, handwritten cards, and notes into one searchable cookbook and turn meal plans into organized grocery lists.
+
+- Website & Web App: https://taste-buddy.app/
+- iOS App Store: https://apps.apple.com/app/apple-store/id6554007741
+- Google Play Store: https://play.google.com/store/apps/details?id=app.tastebuddy
+- TasteBuddy AI Context: https://taste-buddy.app/llms.txt

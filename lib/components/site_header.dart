@@ -29,7 +29,7 @@ class SiteHeader extends StatelessComponent {
               href: 'https://taste-buddy.app',
               target: Target.blank,
               classes: 'nav-link nav-link-accent',
-              attributes: {'rel': 'noopener noreferrer'},
+              attributes: {'rel': 'noopener'},
               [.text('TasteBuddy')],
             ),
             a(

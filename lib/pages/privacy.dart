@@ -7,9 +7,27 @@ import '../constants/theme.dart';
 class PrivacyPage extends StatelessComponent {
   const PrivacyPage({super.key});
 
+  static const _privacyTitle = 'Privacy Policy — Sebastian Klaiber';
+  static const _privacyDescription =
+      'GDPR privacy policy and data protection information for apps by Sebastian Klaiber, including TasteBuddy.';
+
   @override
   Component build(BuildContext context) {
     return div(classes: 'privacy-container', [
+      Document.head(
+        title: _privacyTitle,
+        meta: {
+          'description': _privacyDescription,
+          'twitter:title': _privacyTitle,
+          'twitter:description': _privacyDescription,
+        },
+        children: [
+          const link(id: 'canonical-url', rel: 'canonical', href: 'https://klaiber.app/privacy/'),
+          const meta(id: 'og-url', attributes: {'property': 'og:url', 'content': 'https://klaiber.app/privacy/'}),
+          const meta(id: 'og-title', attributes: {'property': 'og:title', 'content': _privacyTitle}),
+          const meta(id: 'og-description', attributes: {'property': 'og:description', 'content': _privacyDescription}),
+        ],
+      ),
       div(classes: 'privacy-header', [
         Link(
           to: '/',

@@ -36,7 +36,6 @@ const fontMono = FontFamily.list([
 
 @css
 List<StyleRule> get globalStyles => [
-  css.import('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'),
   css('*, *::before, *::after').styles(
     boxSizing: .borderBox,
   ),
