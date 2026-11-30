@@ -1,48 +1,39 @@
-# Astro Starter Kit: Basics
+# klaiber.app
 
-```sh
-npm create astro@latest -- --template basics
+Personal website of Sebastian Klaiber — Flutter developer and creator of [TasteBuddy](https://taste-buddy.app), built with Dart and [Jaspr](https://jaspr.site) (`mode: static`) and hosted on Netlify at [klaiber.app](https://klaiber.app).
+
+## Requirements
+
+- **Dart SDK `3.13.7`** (matching Flutter `3.47.9` in `.fvmrc`, required by `jaspr_builder ^0.23.5` + `build_web_compilers ^4.8.5`)
+- **`jaspr_cli 0.23.5`**:
+  ```bash
+  dart pub global activate jaspr_cli 0.23.5
+  ```
+
+## Local Development
+
+```bash
+make deps
+make analyze
+make serve
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Build & Verify
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+make build
+make verify
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Static output is generated into `build/jaspr/`.
 
-## 🧞 Commands
+## Netlify Deployment
 
-All commands are run from the root of the project, from a terminal:
+Netlify builds use `netlify.toml` and `scripts/netlify-build.sh`, which pins Dart `3.13.7` and `jaspr_cli 0.23.5`, runs `jaspr build`, and publishes `build/jaspr`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+To deploy manually via the Netlify CLI:
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```bash
+make deploy
+make verify_live
+```

@@ -1,0 +1,20 @@
+name: klaiber_app
+description: Personal website of Sebastian Klaiber — Flutter Developer & Creator of TasteBuddy.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: '>=3.10.0 <3.14.0'
+
+dependencies:
+  jaspr: ^0.23.5
+  jaspr_router: ^0.9.0
+
+dev_dependencies:
+  build_runner: ^2.15.1
+  build_web_compilers: ^4.8.5
+  jaspr_builder: ^0.23.5
+  lints: ^5.0.0
+
+jaspr:
+  mode: static
